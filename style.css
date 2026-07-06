@@ -1,0 +1,671 @@
+/* ============================================================
+   APOLOGY WEBSITE FOR ARWA — STYLES
+   Soft pastel, glassmorphism, mobile-first
+   ============================================================ */
+
+/* ---------- Google Fonts ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@400;700&display=swap');
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --pink:        #f8a4c8;
+  --pink-light:  #fdd5e7;
+  --pink-deep:   #e76f9a;
+  --lavender:    #d5c6f0;
+  --lavender-lt: #ede6fa;
+  --white:       #fff;
+  --cream:       #fff5f9;
+  --text-dark:   #4a3347;
+  --text-muted:  #8a6d85;
+  --glass-bg:    rgba(255, 255, 255, 0.35);
+  --glass-border:rgba(255, 255, 255, 0.55);
+  --shadow:      0 8px 32px rgba(200, 100, 150, 0.18);
+  --radius:      24px;
+  --font-main:   'Nunito', sans-serif;
+  --font-hand:   'Dancing Script', cursive;
+  --font-caveat: 'Caveat', cursive;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  background: linear-gradient(135deg, var(--cream) 0%, var(--lavender-lt) 50%, var(--pink-light) 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Floating Background Bubbles ---------- */
+.bg-bubbles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-bubbles .bubble {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.25;
+  animation: floatBubble linear infinite;
+}
+
+@keyframes floatBubble {
+  0%   { transform: translateY(100vh) scale(0.4); opacity: 0; }
+  10%  { opacity: 0.25; }
+  90%  { opacity: 0.15; }
+  100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+}
+
+/* ---------- Pages ---------- */
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+  overflow-y: auto;
+}
+
+.page.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.page-inner {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+}
+
+/* ---------- Glassmorphism Card ---------- */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+  animation: cardPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes cardPop {
+  0%   { transform: scale(0.85) translateY(30px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3 {
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin-bottom: 10px;
+  color: var(--pink-deep);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: var(--pink-deep);
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+/* ---------- Password Page ---------- */
+#passwordPage .glass-card {
+  animation-delay: 0.2s;
+}
+
+.password-input {
+  width: 100%;
+  padding: 14px 20px;
+  border: 2px solid var(--pink-light);
+  border-radius: 16px;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.6);
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+
+.password-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.password-input:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px rgba(248, 164, 200, 0.2);
+}
+
+.error-msg {
+  color: var(--pink-deep);
+  font-weight: 700;
+  margin-top: 12px;
+  min-height: 24px;
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.error-msg.visible {
+  opacity: 1;
+}
+
+/* Shake animation for wrong password */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 50%, 90% { transform: translateX(-8px); }
+  30%, 70% { transform: translateX(8px); }
+}
+
+.shake {
+  animation: shake 0.5s ease;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s,
+              background 0.3s;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.3) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn:hover::after {
+  opacity: 1;
+}
+
+.btn-pink {
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+  color: var(--white);
+  box-shadow: 0 6px 24px rgba(231, 111, 154, 0.35);
+}
+
+.btn-pink:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 32px rgba(231, 111, 154, 0.45);
+}
+
+.btn-pink:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-lavender {
+  background: linear-gradient(135deg, var(--lavender) 0%, #b8a5e0 100%);
+  color: var(--white);
+  box-shadow: 0 6px 24px rgba(181, 157, 224, 0.35);
+}
+
+.btn-lavender:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 32px rgba(181, 157, 224, 0.45);
+}
+
+.btn-lavender:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-outline {
+  background: rgba(255,255,255,0.5);
+  color: var(--pink-deep);
+  border: 2px solid var(--pink);
+  box-shadow: 0 4px 16px rgba(248, 164, 200, 0.15);
+}
+
+.btn-outline:hover {
+  background: var(--pink-light);
+  transform: translateY(-3px) scale(1.04);
+}
+
+.btn-group {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---------- GIF Placeholder ---------- */
+.gif-container {
+  width: 220px;
+  height: 220px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 16px auto;
+  background: var(--pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(200, 100, 150, 0.15);
+  border: 3px solid rgba(255,255,255,0.6);
+}
+
+.gif-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gif-container.small {
+  width: 160px;
+  height: 160px;
+}
+
+.gif-container.large {
+  width: 260px;
+  height: 260px;
+}
+
+/* Tenor embeds need auto height so the iframe renders naturally */
+.tenor-embed-container {
+  height: auto;
+  width: 100%;
+  max-width: 280px;
+}
+
+/* ---------- Page 2 — Question Page ---------- */
+.story-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+  text-align: center;
+  margin: 16px 0;
+  font-weight: 600;
+}
+
+.question-text {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--pink-deep);
+  margin: 20px 0 8px;
+  text-align: center;
+}
+
+/* ---------- Celebration Section ---------- */
+.celebration-box {
+  text-align: center;
+  animation: celebPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes celebPop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.celebration-box h2 {
+  font-size: 2rem;
+  color: var(--pink-deep);
+}
+
+/* ---------- Apology Letter (Handwritten Style) ---------- */
+.apology-letter {
+  font-family: var(--font-caveat);
+  font-size: 1.3rem;
+  line-height: 2;
+  color: var(--text-dark);
+  text-align: left;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 20px;
+  border: 1.5px solid rgba(255,255,255,0.6);
+  margin: 20px 0;
+  max-width: 460px;
+  width: 100%;
+  min-height: 60px;
+  position: relative;
+}
+
+.apology-letter .cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  background: var(--pink-deep);
+  animation: blink 0.7s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.promise-item {
+  margin: 8px 0;
+}
+
+/* ---------- Runaway No Button ---------- */
+.no-btn-wrapper {
+  position: relative;
+  min-height: 60px;
+  min-width: 160px;
+}
+
+.no-btn-wrapper .btn {
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.no-btn-wrapper .btn.runaway {
+  position: fixed;
+  z-index: 100;
+  transition: left 0.12s cubic-bezier(0.25, 0.8, 0.25, 1), top 0.12s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.3s;
+}
+
+/* ---------- Type YES Input ---------- */
+.type-yes-section {
+  margin-top: 24px;
+  text-align: center;
+  animation: fadeSlideUp 0.5s ease both;
+}
+
+.type-yes-input {
+  width: 100%;
+  max-width: 280px;
+  padding: 14px 20px;
+  border: 2px solid var(--pink);
+  border-radius: 16px;
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.6);
+  outline: none;
+  text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.type-yes-input:focus {
+  border-color: var(--pink-deep);
+  box-shadow: 0 0 0 4px rgba(231, 111, 154, 0.2);
+}
+
+/* ---------- Final Page ---------- */
+.final-message {
+  font-size: 1.1rem;
+  line-height: 1.9;
+  text-align: center;
+  margin: 16px 0;
+  font-weight: 600;
+}
+
+.final-message p {
+  margin: 8px 0;
+}
+
+.final-heading {
+  font-size: 2.5rem;
+  color: var(--pink-deep);
+  text-shadow: 0 2px 8px rgba(231, 111, 154, 0.25);
+  animation: celebPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Bounce animation for the smile button */
+.btn-bounce {
+  animation: bounce 1.5s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  40%      { transform: translateY(-14px); }
+  60%      { transform: translateY(-6px); }
+}
+
+.btn-bounce:hover {
+  animation: none;
+  transform: translateY(-3px) scale(1.06);
+}
+
+/* ---------- Floating Hearts ---------- */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: floatHeart linear forwards;
+  opacity: 0;
+}
+
+@keyframes floatHeart {
+  0%   { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+  15%  { opacity: 1; }
+  85%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-100vh) scale(1.2) rotate(30deg); }
+}
+
+/* ---------- Confetti ---------- */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(0) rotateZ(0deg) rotateX(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotateZ(720deg) rotateX(360deg); opacity: 0; }
+}
+
+/* ---------- Fade & Slide Animations ---------- */
+@keyframes fadeSlideUp {
+  0%   { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideDown {
+  0%   { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.fade-slide-up {
+  animation: fadeSlideUp 0.6s ease both;
+}
+
+.fade-slide-down {
+  animation: fadeSlideDown 0.6s ease both;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease both;
+}
+
+/* Stagger children */
+.stagger > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger > *:nth-child(6) { animation-delay: 0.6s; }
+.stagger > *:nth-child(7) { animation-delay: 0.7s; }
+.stagger > *:nth-child(8) { animation-delay: 0.8s; }
+.stagger > *:nth-child(9) { animation-delay: 0.9s; }
+.stagger > *:nth-child(10){ animation-delay: 1.0s; }
+
+/* Hidden utility */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Scrollable page-inner ---------- */
+.page.active {
+  overflow-y: auto;
+}
+
+/* ---------- Dancing cats grid ---------- */
+.cat-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.cat-grid .gif-container {
+  margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .glass-card {
+    padding: 28px 18px;
+    border-radius: 20px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .gif-container {
+    width: 180px;
+    height: 180px;
+  }
+
+  .gif-container.large {
+    width: 220px;
+    height: 220px;
+  }
+
+  .gif-container.small {
+    width: 130px;
+    height: 130px;
+  }
+
+  .apology-letter {
+    font-size: 1.15rem;
+    padding: 18px;
+  }
+
+  .final-heading {
+    font-size: 2rem;
+  }
+
+  .btn {
+    padding: 12px 28px;
+    font-size: 0.95rem;
+  }
+
+  .btn-group {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  h1 {
+    font-size: 1.2rem;
+  }
+
+  .glass-card {
+    padding: 22px 14px;
+  }
+
+  .gif-container {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* ---------- Smooth page transition for content swap ---------- */
+.content-section {
+  transition: opacity 0.5s ease;
+}
+
+.content-section.hiding {
+  opacity: 0;
+}
+
+/* ---------- Divider ---------- */
+.divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--lavender));
+  border-radius: 3px;
+  margin: 20px auto;
+}
+
+/* ---------- Promise highlight ---------- */
+.promise-highlight {
+  background: linear-gradient(135deg, rgba(248,164,200,0.15), rgba(213,198,240,0.15));
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 6px 0;
+  border-left: 3px solid var(--pink);
+}

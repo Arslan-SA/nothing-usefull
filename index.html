@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Arwa ❤️</title>
+  <meta name="description" content="A special website made just for Arwa." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</head>
+<body>
+
+  <!-- ========== Floating Background Bubbles ========== -->
+  <div class="bg-bubbles" id="bgBubbles"></div>
+
+  <!-- ========== Floating Hearts Layer ========== -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- ========== Confetti Layer ========== -->
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <!-- ====================================================
+       PAGE 1 — PASSWORD SCREEN
+       ==================================================== -->
+  <div class="page active" id="passwordPage">
+    <div class="page-inner">
+      <div class="glass-card">
+        <div class="gif-container tenor-embed-container" style="margin-bottom:20px;">
+          <div class="tenor-gif-embed" data-postid="10413028580779796295" data-share-method="host" data-aspect-ratio="1.22905" data-width="100%">
+            <a href="https://tenor.com/view/hulkenberg-gif-10413028580779796295">Hulkenberg Sticker</a>
+          </div>
+        </div>
+        <h1>🔒 Hey Arwa ❤️</h1>
+        <p class="subtitle">Only the cutest girl knows the password.</p>
+
+        <input
+          type="password"
+          class="password-input"
+          id="passwordInput"
+          placeholder="Enter password..."
+          autocomplete="off"
+        />
+
+        <div class="btn-group">
+          <button class="btn btn-pink" id="unlockBtn">Unlock ❤️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       PAGE 1B — WRONG PASSWORD SCREEN
+       ==================================================== -->
+  <div class="page" id="wrongPasswordPage">
+    <div class="page-inner">
+      <div class="glass-card">
+        <div class="gif-container tenor-embed-container" style="margin-bottom:20px;">
+          <div class="tenor-gif-embed" data-postid="17752723504180227356" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+            <a href="https://tenor.com/view/peke-yutori-peke-peke-yutori-peke-chan-peke-pat-gif-17752723504180227356">Peke Yutori Peke GIF</a>
+          </div>
+        </div>
+        <h1>Wrong password 😾</h1>
+        <p class="subtitle">Try again, please! 🥺</p>
+        <div class="btn-group">
+          <button class="btn btn-pink" id="tryAgainBtn">Try Again ❤️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       PAGE 2 — FIRST QUESTION
+       ==================================================== -->
+  <div class="page" id="questionPage">
+    <div class="page-inner">
+      <div class="glass-card stagger">
+
+        <div class="gif-container tenor-embed-container large">
+          <div class="tenor-gif-embed" data-postid="16179203068376417945" data-share-method="host" data-aspect-ratio="1.14685" data-width="100%">
+            <a href="https://tenor.com/view/hii-gif-16179203068376417945">Hii Sticker</a>
+          </div>
+        </div>
+
+        <p class="question-text" style="font-size: 1.25rem; font-weight: bold; line-height: 1.5; color: var(--pink-deep); margin-top: 15px;">
+          Hey Arwa, how are you feeling right now? What's your temperature? Have you taken your antibiotics? ❤️ do you want to tell me ?
+        </p>
+        <p class="story-text" style="font-size:0.95rem; color:var(--text-muted); margin-top: 10px;">
+          (text me on whatsapp kyuki backend baanne ke liye time nahi hai 😭😭😭)
+        </p>
+
+        <div class="btn-group">
+          <button class="btn btn-pink" id="yesBtn1">❤️ Yes</button>
+          <button class="btn btn-lavender" id="noBtn1">🙈 Bilkul Nahi</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       PAGE 2B — "YES" CLICKED (Not Arwa!)
+       ==================================================== -->
+  <div class="page" id="notArwaPage">
+    <div class="page-inner">
+      <div class="glass-card">
+
+        <div class="gif-container tenor-embed-container large">
+          <div class="tenor-gif-embed" data-postid="12178852707859301240" data-share-method="host" data-aspect-ratio="0.779116" data-width="100%">
+            <a href="https://tenor.com/view/alphams-alphams-gif-alphams-discord-alphams-discord-gif-alphams-gif-contents-gif-12178852707859301240">Alphams GIF</a>
+          </div>
+        </div>
+
+        <h2 style="margin-top:16px;">You are not Arwa! 😤</h2>
+        <p class="story-text">
+          If you were Arwa then you would have never selected yes 🙄
+        </p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       PAGE 3 — APOLOGY / "BILKUL NAHI" PAGE
+       ==================================================== -->
+  <div class="page" id="apologyPage">
+    <div class="page-inner">
+
+      <div class="gif-container tenor-embed-container fade-slide-down">
+        <div class="tenor-gif-embed" data-postid="9703856288113159797" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+          <a href="https://tenor.com/view/bubu-sad-gif-9703856288113159797">Bubu Sad GIF</a>
+        </div>
+      </div>
+
+      <h2 class="fade-slide-up" style="margin-top:16px;">accha thik hai 🥺</h2>
+
+      <div class="glass-card" style="margin-top:20px;">
+        <p class="story-text" style="font-size:1.15rem; line-height:1.9; text-align: left;">
+          I promise i wil drive safely at normal yea loo niche sign kar dee rha hu .
+        </p>
+        
+        <div style="font-family: var(--font-hand); font-size: 2.2rem; text-align: right; color: var(--pink-deep); margin-top: 5px; margin-right: 15px; transform: rotate(-5deg); font-weight: bold;">
+          Arslan ❤️
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="story-text" style="font-size:1.15rem; line-height:1.9;">
+          But please tell me, tell me what is your body temperature now? 🌡️<br /><br />
+          <span style="font-size:0.95rem; color:var(--text-muted);">
+            (aur hn message karna backend nahi bana paunga sunna bhi hai mujhe 😭)
+          </span>
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="btn-group" id="apologyBtnGroup">
+          <button class="btn btn-pink" id="yesBtn2">💖 Yes</button>
+          <div class="no-btn-wrapper" id="noBtnWrapper">
+            <button class="btn btn-lavender" id="noBtn2">🙅 No</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====================================================
+       PAGE 4 — FINAL THANK YOU PAGE
+       ==================================================== -->
+  <div class="page" id="finalPage">
+    <div class="page-inner">
+
+      <div class="gif-container tenor-embed-container large">
+        <div class="tenor-gif-embed" data-postid="7965614684128611869" data-share-method="host" data-aspect-ratio="1.23881" data-width="100%">
+          <a href="https://tenor.com/view/cat-blah-chat-hyper-cute-gif-7965614684128611869">Cat Blah GIF</a>
+        </div>
+      </div>
+
+      <h1 class="final-heading" style="margin-top: 15px;">YAYYYYY ❤️🥳</h1>
+
+      <div class="glass-card" style="margin-top:20px;">
+        <div class="final-message stagger">
+          <p class="fade-slide-up" style="font-size:1.3rem; font-weight:800; color:var(--pink-deep);">
+            Thanks a lot Arwa ❤️
+          </p>
+          <div class="divider fade-in"></div>
+          <p class="fade-slide-up">
+            Now I will always drive safely 🏍️
+          </p>
+          <div class="divider fade-in"></div>
+          <p class="fade-slide-up" style="font-size:0.95rem; color:var(--text-muted);">
+            (ab message karke bata doo mujhe please whatsapp par kyuki backend nahi bana sakta hu 😭😭😭)
+          </p>
+          <div class="divider fade-in"></div>
+          <p class="fade-slide-up" style="font-size:3rem;">
+            🥺❤️🐱
+          </p>
+        </div>
+      </div>
+
+      <button class="btn btn-pink btn-bounce" id="smileBtn" style="margin-top:28px;">
+        Send Me A Smile 😊
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ========== JavaScript ========== -->
+  <script src="script.js"></script>
+</body>
+</html>
